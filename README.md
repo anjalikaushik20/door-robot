@@ -48,3 +48,7 @@ This loads checkpoints from `tmp/td3/` and runs 3 episodes with no exploration n
 
 - The environment uses joint-velocity control with reward shaping enabled and a 300-step horizon at 20 Hz control frequency.
 - `main.py` calls `agent.load_models()` at startup, so training resumes from `tmp/td3/` if checkpoints already exist there.
+
+## Handoff
+
+See [HANDOFF.md](HANDOFF.md) for environment setup, training and evaluation commands, and checkpoint behavior.
