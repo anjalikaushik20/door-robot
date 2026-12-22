@@ -52,3 +52,7 @@ This loads checkpoints from `tmp/td3/` and runs 3 episodes with no exploration n
 ## Handoff
 
 See [HANDOFF.md](HANDOFF.md) for environment setup, training and evaluation commands, and checkpoint behavior.
+
+## Trained checkpoints
+
+The six actor and critic network weights are available from the [Hugging Face model repository](https://huggingface.co/anjali209/door-robot-td3). The model card documents how to restore them for evaluation.

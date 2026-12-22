@@ -55,3 +55,7 @@ New tmp/td3/ files are ignored by Git. Existing checkpoint and TensorBoard files
 - The save condition in main.py is if i % 10, which saves on episodes whose index is not divisible by 10. Preserve this behavior for an exact reproduction. Change it to if i % 10 == 0 only if the intended cadence is once every ten episodes.
 - The source folder in scratch had no .git metadata. Its seven Python and requirements files matched the GitHub master branch byte-for-byte when checked on 2026-12-21.
 - No Git LFS storage is required for the handoff or code. Generated checkpoints and TensorBoard logs should stay out of future commits.
+
+## Published checkpoints
+
+The six network state dictionaries are published at https://huggingface.co/anjali209/door-robot-td3. Hub revision: 1b422a724bbab1da8525f1cc0ab1fc9d01f498eb. The upload uses Hugging Face model storage for binary files. No TensorBoard event file, replay buffer, optimizer state, or RNG state is included. The checkpoint contents are sufficient to restore networks for evaluation, but not an exact training continuation.
