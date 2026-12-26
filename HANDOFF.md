@@ -9,7 +9,7 @@ This repository trains a Panda robot arm to open the robosuite Door task with a 
 - networks.py defines the actor and critic MLPs.
 - buffer.py implements replay storage.
 - requirements.txt is the full pinned environment snapshot.
-- req.txt lists the smaller set of direct project dependencies.
+- requirements-direct.txt (formerly req.txt) lists the smaller set of direct project dependencies.
 
 ## Recreate the environment
 
@@ -21,14 +21,13 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 ~~~
 
-requirements.txt is UTF-16LE with mixed CRLF/CR line endings. Convert it before installing the pinned package snapshot.
+Install the pinned package snapshot. requirements.txt was UTF-16LE until 2026-12-26 and is now plain UTF-8 with the same 59 pins.
 
 ~~~sh
-iconv -f UTF-16LE -t UTF-8 requirements.txt > /tmp/door-robot-requirements.txt
-python -m pip install -r /tmp/door-robot-requirements.txt
+python -m pip install -r requirements.txt
 ~~~
 
-req.txt is plain text. It lists Gym 0.23, PyBullet, Matplotlib, TensorBoard, robosuite 1.4, termcolor, h5py, and unpinned Torch, TorchVision, and TorchAudio with the CUDA 11.8 PyTorch index. Use it when intentionally resolving the smaller direct dependency set. The pinned snapshot is the closer record of the captured environment.
+requirements-direct.txt lists Gym 0.23, PyBullet, Matplotlib, TensorBoard, robosuite 1.4, termcolor, h5py, and unpinned Torch, TorchVision, and TorchAudio with the CUDA 11.8 PyTorch index. Use it when intentionally resolving the smaller direct dependency set. The pinned snapshot is the closer record of the captured environment.
 
 The simulation uses MuJoCo through robosuite, a rendered Panda environment, and TensorBoard. A machine running visual evaluation needs a working OpenGL display. For a headless machine, test MuJoCo off-screen rendering and its OpenGL backend before starting a long run. The scripts currently set has_renderer=True.
 
